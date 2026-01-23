@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Pasantias Launchpad</title>
+  <script>
+    window["sap-ushell-config"] = {
+      defaultRenderer: "fiori2",
+      services: {
+        LaunchPage: { adapter: { config: {
+          groups: [{
+            id: "grp",
+            title: "Pasantias",
+            tiles: [
+              { id: "tile-store", tileType: "sap.ushell.ui.tile.StaticTile", properties: { title: "Gestión de Productos", icon: "sap-icon://retail-store", targetURL: "#Store-manage" } },
+              { id: "tile-categories", tileType: "sap.ushell.ui.tile.StaticTile", properties: { title: "Gestión de Categorías", icon: "sap-icon://product", targetURL: "#Categories-manage" } }
+            ]
+          }]
+        } } },
+        ClientSideTargetResolution: { adapter: { config: {
+          inbounds: {
+            "Store-manage": {
+              semanticObject: "Store", action: "manage", title: "Gestión de Productos",
+              signature: { parameters: {}, additionalParameters: "allowed" },
+              resolutionResult: {
+                applicationType: "SAPUI5",
+                additionalInformation: "SAPUI5.Component=my.pasantias.store",
+                url: "/my.pasantias.store"
+              }
+            },
+            "Categories-manage": {
+              semanticObject: "Categories", action: "manage", title: "Gestión de Categorías",
+              signature: { parameters: {}, additionalParameters: "allowed" },
+              resolutionResult: {
+                applicationType: "SAPUI5",
+                additionalInformation: "SAPUI5.Component=my.pasantias.categories",
+                url: "/my.pasantias.categories"
+              }
+            }
+          }
+        } } }
+        ,
+        NavTargetResolution: { config: { enableClientSideTargetResolution: true } }
+      }
+    };
+  </script>
+  <script id="sap-ui-bootstrap" src="https://sapui5.hana.ondemand.com/test-resources/sap/ushell/bootstrap/sandbox.js"></script>
+  <script src="https://sapui5.hana.ondemand.com/resources/sap-ui-core.js"
+    data-sap-ui-libs="sap.m,sap.ushell,sap.fe.templates"
+    data-sap-ui-theme="sap_fiori_3"
+    data-sap-ui-compatVersion="edge"
+    data-sap-ui-frameOptions="allow"></script>
+  <script>sap.ui.getCore().attachInit(()=>sap.ushell.Container.createRenderer().placeAt("content"));</script>
+</head>
+<body class="sapUiBody" id="content"></body>
+</html>

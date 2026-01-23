@@ -1,0 +1,34 @@
+{
+  "_comment": "Archivado desde app/categories/.appGenInfo.json. Metadatos del SAP Fiori Application Generator (no requerido en runtime).",
+  "generationParameters": {
+    "generationDate": "Thu Jan 22 2026 15:14:22 GMT-0400 (Venezuela Time)",
+    "generatorPlatform": "Visual Studio Code",
+    "serviceType": "Local CAP",
+    "metadataFilename": "",
+    "serviceUrl": "http://localhost:4004/MyService/",
+    "appName": "categories",
+    "appTitle": "Gestion de Categorias ",
+    "appDescription": "An SAP Fiori application.",
+    "appNamespace": "my.pasantias",
+    "ui5Theme": "sap_horizon",
+    "ui5Version": "1.143.2",
+    "enableCodeAssist": false,
+    "enableEslint": false,
+    "enableTypeScript": false,
+    "showMockDataInfo": false,
+    "generatorVersion": "1.20.0",
+    "template": "List Report Page V4",
+    "generatorName": "SAP Fiori Application Generator",
+    "entityRelatedConfig": [
+      {
+        "type": "Main Entity",
+        "value": "Categories"
+      },
+      {
+        "type": "Navigation Entity",
+        "value": "None"
+      }
+    ],
+    "launchText": "To launch the generated app, start your CAP project:  and navigate to the following location in your browser:\n\nhttp://localhost:4004/my.pasantias.categories/index.html"
+  }
+}
