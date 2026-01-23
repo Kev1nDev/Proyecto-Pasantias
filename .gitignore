@@ -2,6 +2,8 @@
 _out
 *.db
 *.sqlite
+*.db-shm
+*.db-wal
 connection.properties
 default-*.json
 .cdsrc-private.json
