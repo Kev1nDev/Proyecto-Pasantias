@@ -20,6 +20,7 @@
   },
   "scripts": {
     "start": "cds-serve",
+    "reset-db": "node scripts/reset-db.js",
     "seed": "node scripts/seed.js",
     "watch-store": "cds watch --open my.pasantias.store/index.html?sap-ui-xx-viewCache=false --livereload false"
   },
@@ -29,6 +30,7 @@
     "app/store",
     "app/categories",
     "app/users",
+    "app/stock",
     "app/launchpad"
   ]
 }

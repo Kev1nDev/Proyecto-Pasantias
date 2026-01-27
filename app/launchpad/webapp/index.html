@@ -13,7 +13,9 @@
             title: "Pasantias",
             tiles: [
               { id: "tile-store", tileType: "sap.ushell.ui.tile.StaticTile", properties: { title: "Gestión de Productos", icon: "sap-icon://retail-store", targetURL: "#Store-manage" } },
-              { id: "tile-categories", tileType: "sap.ushell.ui.tile.StaticTile", properties: { title: "Gestión de Categorías", icon: "sap-icon://product", targetURL: "#Categories-manage" } }
+              { id: "tile-categories", tileType: "sap.ushell.ui.tile.StaticTile", properties: { title: "Gestión de Categorías", icon: "sap-icon://product", targetURL: "#Categories-manage" } },
+              { id: "tile-users", tileType: "sap.ushell.ui.tile.StaticTile", properties: { title: "Gestión de Usuarios", icon: "sap-icon://employee", targetURL: "#Users-manage" } },
+              { id: "tile-stock", tileType: "sap.ushell.ui.tile.StaticTile", properties: { title: "Gestión de Stock", icon: "sap-icon://inventory", targetURL: "#Stocks-manage" } }
             ]
           }]
         } } },
@@ -35,6 +37,24 @@
                 applicationType: "SAPUI5",
                 additionalInformation: "SAPUI5.Component=my.pasantias.categories",
                 url: "/my.pasantias.categories"
+              }
+            },
+            "Users-manage": {
+              semanticObject: "Users", action: "manage", title: "Gestión de Usuarios",
+              signature: { parameters: {}, additionalParameters: "allowed" },
+              resolutionResult: {
+                applicationType: "SAPUI5",
+                additionalInformation: "SAPUI5.Component=my.pasantias.users",
+                url: "/my.pasantias.users"
+              }
+            },
+            "Stocks-manage": {
+              semanticObject: "Stocks", action: "manage", title: "Gestión de Stock",
+              signature: { parameters: {}, additionalParameters: "allowed" },
+              resolutionResult: {
+                applicationType: "SAPUI5",
+                additionalInformation: "SAPUI5.Component=my.pasantias.stock",
+                url: "/my.pasantias.stock"
               }
             }
           }

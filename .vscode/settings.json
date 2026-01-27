@@ -7,5 +7,23 @@
     // "csv (semicolon)",
     // "tab",
     // "tsv"
-  ]
+  ],
+  
+  // Asociar archivos .cds con el lenguaje CDS
+  "files.associations": {
+    "*.cds": "cds"
+  },
+  
+  // Configuración para CDS
+  "cds": {
+    "cds.workspace": "${workspaceFolder}"
+  },
+  
+  // Configuración del editor para archivos CDS
+  "[cds]": {
+    "editor.defaultFormatter": null,
+    "editor.formatOnSave": false,
+    "editor.tabSize": 2,
+    "editor.insertSpaces": true
+  }
 }

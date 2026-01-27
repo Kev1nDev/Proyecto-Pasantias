@@ -127,7 +127,16 @@
               "controlConfiguration": {
                 "@com.sap.vocabularies.UI.v1.LineItem": {
                   "tableSettings": {
-                    "type": "ResponsiveTable"
+                    "type": "ResponsiveTable",
+                    "creationMode": "NewPage",
+                    "createWithParameterDialog": false
+                  }
+                },
+                "Categories/@com.sap.vocabularies.UI.v1.Identification": {
+                  "fields": {
+                    "ID": {
+                      "visible": false
+                    }
                   }
                 }
               }
@@ -140,8 +149,19 @@
           "name": "sap.fe.templates.ObjectPage",
           "options": {
             "settings": {
-              "editableHeaderContent": false,
-              "contextPath": "/Categories"
+              "editableHeaderContent": true,
+              "contextPath": "/Categories",
+              "controlConfiguration": {
+                "products/@com.sap.vocabularies.UI.v1.LineItem": {
+                  "tableSettings": {
+                    "type": "ResponsiveTable",
+                    "create": {
+                      "mode": "CreationRow",
+                      "createWithParameterDialog": false
+                    }
+                  }
+                }
+              }
             }
           }
         }

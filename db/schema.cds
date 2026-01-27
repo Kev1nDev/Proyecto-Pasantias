@@ -1,8 +1,10 @@
+// Modelo de datos principal para Pasantias Store
 using { cuid } from '@sap/cds/common';
 
 namespace my.pasantias;
 
  
+// Tiendas (sucursales físicas) con relación a usuarios
 entity Shop : cuid {
     name : String;
     description : String;
@@ -10,6 +12,7 @@ entity Shop : cuid {
     toUsers : Association to many Users on toUsers.shop = $self;
 }
 
+// Usuarios pertenecientes a una tienda
 entity Users : cuid {
     name :  String;
     email : String;
@@ -19,6 +22,7 @@ entity Users : cuid {
     shop    : Association to Shop;
 }
 
+// Stock por tienda/producto (combinación única garantizada por assert.unique)
 @assert.unique: { byShopProduct: [shop, product] }
 entity Stocks : cuid {
     quantity    : Integer;
@@ -27,15 +31,17 @@ entity Stocks : cuid {
 
 }
 
-// Lado E-Commerce 
+// Dominio E-Commerce
 
+// Categorías de productos (jerarquía auto-referenciada)
 entity Categories : cuid {
     name        : String;
     description : String;
     parent      : Association to Categories;
-    products    : Association to many Products on products.category = $self;
+    products    : Composition of  many Products on products.category = $self;
 }
 
+// Productos con código SKU único (persistido como sku)
 @assert.unique: { code: [code] }
 entity Products : cuid {
     code         : String @cds.persistence.name: 'sku';
@@ -46,5 +52,6 @@ entity Products : cuid {
     imageUrl    : String;
     category    : Association to Categories;
     active      : Boolean default true;
+    stocks      : Association to many Stocks on stocks.product = $self;
 }
 
