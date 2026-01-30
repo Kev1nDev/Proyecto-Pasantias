@@ -69,10 +69,18 @@ async function run() {
 
   // Stocks en tienda central
   for (const pid of productIds) {
-    await ensure('my.pasantias.Stocks', { shop_ID: shopCentralId, product_ID: pid }, {
+    const stockId = await ensure('my.pasantias.Stocks', { shop_ID: shopCentralId, product_ID: pid }, {
       shop_ID: shopCentralId,
       product_ID: pid,
       quantity: 50
+    });
+
+    await ensure('my.pasantias.StockMovements', { stock_ID: stockId, reason: 'Carga inicial' }, {
+      stock_ID: stockId,
+      movementType: 'IN',
+      timestamp: new Date().toISOString(),
+      change: 50,
+      reason: 'Carga inicial'
     });
   }
 

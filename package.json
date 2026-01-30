@@ -16,10 +16,20 @@
         "impl": "@cap-js/sqlite",
         "credentials": { "database": "db/pasantias.db" }
       }
+    },
+    "cds-plugin-ui5": {
+      "modules": {
+        "categories": { "mountPath": "/my.pasantias.categories" },
+        "store": { "mountPath": "/my.pasantias.store" },
+        "users": { "mountPath": "/my.pasantias.users" },
+        "stock": { "mountPath": "/my.pasantias.stock" },
+        "launchpad": { "mountPath": "/my.pasantias.launchpad" }
+      }
     }
   },
   "scripts": {
     "start": "cds-serve",
+    "watch": "cds watch",
     "reset-db": "node scripts/reset-db.js",
     "seed": "node scripts/seed.js",
     "watch-store": "cds watch --open my.pasantias.store/index.html?sap-ui-xx-viewCache=false --livereload false"

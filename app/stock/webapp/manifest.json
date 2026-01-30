@@ -4,6 +4,8 @@
     "id": "my.pasantias.stock",
     "type": "application",
     "i18n": "i18n/i18n.properties",
+    "supportedLocales": ["en", "es"],
+    "fallbackLocale": "es",
     "applicationVersion": {
       "version": "0.0.1"
     },
@@ -74,7 +76,8 @@
       "i18n": {
         "type": "sap.ui.model.resource.ResourceModel",
         "settings": {
-          "bundleName": "my.pasantias.stock.i18n.i18n"
+          "bundleName": "my.pasantias.stock.i18n.i18n",
+          "fallbackLocale": "es"
         }
       },
       "": {
@@ -127,9 +130,7 @@
               "controlConfiguration": {
                 "@com.sap.vocabularies.UI.v1.LineItem": {
                   "tableSettings": {
-                    "type": "ResponsiveTable",
-                    "creationMode": "NewPage",
-                    "createWithParameterDialog": false
+                    "type": "ResponsiveTable"
                   }
                 },
                 "Stocks/@com.sap.vocabularies.UI.v1.Identification": {
@@ -150,7 +151,18 @@
           "options": {
             "settings": {
               "editableHeaderContent": true,
-              "contextPath": "/Stocks"
+              "contextPath": "/Stocks",
+              "controlConfiguration": {
+                "movements/@com.sap.vocabularies.UI.v1.LineItem": {
+                  "tableSettings": {
+                    "type": "ResponsiveTable",
+                    "create": {
+                      "mode": "CreationRow",
+                      "createWithParameterDialog": false
+                    }
+                  }
+                }
+              }
             }
           }
         }

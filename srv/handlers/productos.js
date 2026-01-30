@@ -4,7 +4,7 @@
  */
 
 const cds = require('@sap/cds');
-const { SELECT } = cds.ql;
+const { SELECT, INSERT } = cds.ql;
 const categoryHelper = require('../utils/ayudante-categoria');
 const codeGenerator = require('../utils/generador-codigo');
 const CONSTANTS = require('../config/constantes');
@@ -123,7 +123,8 @@ function registerProductHandlers(srv) {
   });
 
   /**
-   * Handler 'after CREATE': Publica automáticamente productos creados en draft
+   * Handler 'after CREATE': Crea Stock en todas las tiendas para el nuevo producto
+   * y publica automáticamente si fue creado en draft.
    */
   srv.after('CREATE', 'Products', async (req) => {
     const productId = req.data.ID;
@@ -131,6 +132,21 @@ function registerProductHandlers(srv) {
       console.log('No hay productId, saliendo del handler after CREATE');
       return;
     }
+
+    const { Shops } = srv.entities;
+    const tx = cds.tx(req);
+    const shops = await tx.run(SELECT.from(Shops).columns('ID'));
+    for (const shop of shops) {
+      await tx.run(
+        INSERT.into(Stocks).entries({
+          product_ID: productId,
+          shop_ID: shop.ID,
+          quantity: 0,
+          active: true
+        })
+      );
+    }
+    console.log('Stock creado en todas las tiendas para producto', { productId, tiendas: shops.length });
 
     // Importar draftHandler dinámicamente para evitar dependencia circular
     const draftHandler = require('./manejador-borrador');

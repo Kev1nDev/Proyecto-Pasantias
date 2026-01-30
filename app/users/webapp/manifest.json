@@ -4,6 +4,8 @@
     "id": "my.pasantias.users",
     "type": "application",
     "i18n": "i18n/i18n.properties",
+    "supportedLocales": ["en", "es"],
+    "fallbackLocale": "es",
     "applicationVersion": {
       "version": "0.0.1"
     },
@@ -73,7 +75,8 @@
       "i18n": {
         "type": "sap.ui.model.resource.ResourceModel",
         "settings": {
-          "bundleName": "my.pasantias.users.i18n.i18n"
+          "bundleName": "my.pasantias.users.i18n.i18n",
+          "fallbackLocale": "es"
         }
       },
       "": {
